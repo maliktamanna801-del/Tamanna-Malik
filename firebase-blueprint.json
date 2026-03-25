@@ -1,0 +1,81 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "email", "createdAt"]
+    },
+    "SkillGapReport": {
+      "title": "SkillGapReport",
+      "description": "Analysis of user skills versus target role",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "currentSkills": { "type": "array", "items": { "type": "string" } },
+        "targetRole": { "type": "string" },
+        "experienceLevel": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced"] },
+        "missingSkills": { "type": "array", "items": { "type": "string" } },
+        "weakSkills": { "type": "array", "items": { "type": "string" } },
+        "strongSkills": { "type": "array", "items": { "type": "string" } },
+        "roadmapId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "currentSkills", "targetRole", "experienceLevel", "missingSkills", "weakSkills", "strongSkills", "roadmapId", "createdAt"]
+    },
+    "Roadmap": {
+      "title": "Roadmap",
+      "description": "Personalized learning path",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": { "type": "string" },
+              "description": { "type": "string" },
+              "topics": { "type": "array", "items": { "type": "string" } },
+              "estimatedTime": { "type": "string" },
+              "priority": { "type": "string", "enum": ["High", "Medium", "Low"] },
+              "resources": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": { "type": "string", "enum": ["YouTube", "Course", "Documentation"] },
+                    "title": { "type": "string" },
+                    "url": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "steps", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": "UserProfile",
+      "description": "User profile documents"
+    },
+    "/reports/{reportId}": {
+      "schema": "SkillGapReport",
+      "description": "Skill gap analysis reports"
+    },
+    "/roadmaps/{roadmapId}": {
+      "schema": "Roadmap",
+      "description": "Learning roadmaps"
+    }
+  }
+}

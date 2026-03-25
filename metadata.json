@@ -1,0 +1,5 @@
+{
+  "name": "Skill Gap Analyzer",
+  "description": "AI-powered career roadmap and skill gap analysis tool using Firebase and Gemini.",
+  "requestFramePermissions": []
+}
